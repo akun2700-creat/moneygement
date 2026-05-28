@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moneygement — Design Mockup</title>
+
+    <!-- Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              accent: "hsl(var(--accent))",
+              border: "hsl(var(--border))",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            borderRadius: { xl: "0.85rem", "2xl": "1.15rem" },
+            boxShadow: {
+              soft: "0 1px 2px rgba(16,24,40,0.04), 0 1px 3px rgba(16,24,40,0.06)",
+              lift: "0 10px 30px -10px rgba(16,24,40,0.18)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Design tokens (mirror app/globals.css) -->
+    <style>
+      :root {
+        --background: 150 30% 99%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --primary: 160 84% 36%;
+        --primary-foreground: 0 0% 100%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 160 40% 95%;
+        --border: 214 32% 91%;
+      }
+      .dark {
+        --background: 222 24% 8%;
+        --foreground: 210 30% 96%;
+        --card: 222 22% 12%;
+        --card-foreground: 210 30% 96%;
+        --primary: 158 70% 45%;
+        --primary-foreground: 222 47% 8%;
+        --muted: 217 20% 16%;
+        --muted-foreground: 217 14% 62%;
+        --accent: 217 22% 18%;
+        --border: 217 19% 22%;
+      }
+      body {
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { letter-spacing: -0.018em; }
+      .card-hover { transition: all 0.2s; }
+      .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(16,24,40,0.18); }
+    </style>
+  </head>
+
+  <body class="bg-background text-foreground font-sans">
+    <!-- Floating theme toggle -->
+    <button
+      id="themeBtn"
+      class="fixed right-4 top-4 z-50 flex size-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground shadow-soft hover:text-foreground"
+      aria-label="Ganti tema"
+    >
+      <i id="themeIcon" data-lucide="moon" class="size-5"></i>
+    </button>
+
+    <!-- Mockup notice -->
+    <div class="bg-primary/10 px-4 py-2 text-center text-xs font-medium text-primary">
+      Mockup desain Moneygement — untuk iterasi tampilan (bukan aplikasi fungsional).
+    </div>
+
+    <!-- ============================ LANDING ============================ -->
+    <section>
+      <!-- Nav -->
+      <header class="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+          <div class="flex items-center gap-2">
+            <span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-5"></i></span>
+            <span class="text-lg font-extrabold tracking-tight">Money<span class="text-primary">gement</span></span>
+          </div>
+          <nav class="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
+            <a href="#" class="hover:text-foreground">Fitur</a>
+            <a href="#" class="hover:text-foreground">Cara Kerja</a>
+            <a href="#" class="hover:text-foreground">Harga</a>
+            <a href="#" class="hover:text-foreground">FAQ</a>
+          </nav>
+          <div class="flex items-center gap-2">
+            <button class="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-accent">Masuk</button>
+            <button class="rounded-lg bg-gradient-to-br from-primary to-emerald-600 px-3 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20">Mulai Gratis</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <div class="relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 left-1/2 size-[480px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"></div>
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:py-24">
+          <div>
+            <span class="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"><i data-lucide="sparkles" class="size-3"></i> Money tracker untuk Indonesia</span>
+            <h1 class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">Kelola uang <span class="text-primary">tanpa ribet.</span></h1>
+            <p class="mt-4 max-w-md text-lg text-muted-foreground">Catat pemasukan, pantau pengeluaran, atur budget, dan lihat perkembangan asetmu dalam satu dashboard simpel.</p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button class="inline-flex h-12 items-center gap-2 rounded-xl bg-gradient-to-br from-primary to-emerald-600 px-8 text-base font-semibold text-white shadow-md shadow-primary/20">Mulai Gratis <i data-lucide="arrow-right" class="size-4"></i></button>
+              <button class="inline-flex h-12 items-center rounded-xl border border-border px-8 text-base font-semibold hover:bg-accent">Lihat Demo</button>
+            </div>
+            <p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground"><i data-lucide="shield-check" class="size-4 text-primary"></i> Gratis selamanya untuk fitur dasar · Tanpa kartu kredit</p>
+          </div>
+
+          <!-- Hero preview card -->
+          <div class="rounded-2xl border border-border bg-card p-5 shadow-lift">
+            <div class="flex items-center justify-between">
+              <p class="text-sm text-muted-foreground">Total saldo</p>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">+12%</span>
+            </div>
+            <p class="mt-1 text-3xl font-bold">Rp13.750.000</p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-emerald-500/10 p-3"><p class="text-xs text-muted-foreground">Pemasukan</p><p class="font-semibold text-emerald-600 dark:text-emerald-400">Rp9.500.000</p></div>
+              <div class="rounded-xl bg-rose-500/10 p-3"><p class="text-xs text-muted-foreground">Pengeluaran</p><p class="font-semibold text-rose-600 dark:text-rose-400">Rp4.280.000</p></div>
+            </div>
+            <div class="mt-4 space-y-2.5">
+              <div><div class="mb-1 flex justify-between text-xs"><span class="text-muted-foreground">Makan & Minum</span><span class="font-medium">78%</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-orange-500" style="width:78%"></div></div></div>
+              <div><div class="mb-1 flex justify-between text-xs"><span class="text-muted-foreground">Transportasi</span><span class="font-medium">45%</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-blue-500" style="width:45%"></div></div></div>
+              <div><div class="mb-1 flex justify-between text-xs"><span class="text-muted-foreground">Langganan</span><span class="font-medium">92%</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-rose-500" style="width:92%"></div></div></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2 rounded-xl bg-primary/10 p-3 text-sm"><i data-lucide="check" class="size-4 text-primary"></i><span>Sisa budget bulan ini Rp1.250.000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="mx-auto max-w-6xl px-4 py-16">
+        <div class="text-center">
+          <h2 class="text-2xl font-bold sm:text-3xl">Semua yang kamu butuh untuk sehat finansial</h2>
+          <p class="mx-auto mt-3 max-w-xl text-muted-foreground">Dari catat harian sampai net worth — semuanya dalam satu tempat.</p>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- feature cards -->
+          <div class="card-hover rounded-2xl border border-border bg-card p-5"><span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><i data-lucide="wallet" class="size-5"></i></span><p class="mt-3 font-semibold">Multi-akun & dompet</p><p class="mt-1 text-sm text-muted-foreground">Gabungkan bank, e-wallet, tunai, dan investasi dalam satu tampilan.</p></div>
+          <div class="card-hover rounded-2xl border border-border bg-card p-5"><span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><i data-lucide="zap" class="size-5"></i></span><p class="mt-3 font-semibold">Catat super cepat</p><p class="mt-1 text-sm text-muted-foreground">Tambah transaksi kurang dari 10 detik.</p></div>
+          <div class="card-hover rounded-2xl border border-border bg-card p-5"><span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><i data-lucide="piggy-bank" class="size-5"></i></span><p class="mt-3 font-semibold">Budget bulanan</p><p class="mt-1 text-sm text-muted-foreground">Atur limit per kategori, dapat peringatan saat mendekati batas.</p></div>
+          <div class="card-hover rounded-2xl border border-border bg-card p-5"><span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><i data-lucide="scale" class="size-5"></i></span><p class="mt-3 font-semibold">Net worth tracking</p><p class="mt-1 text-sm text-muted-foreground">Pantau aset dikurangi utang lengkap dengan grafik.</p></div>
+        </div>
+      </div>
+
+      <!-- CTA band -->
+      <div class="mx-auto max-w-6xl px-4 pb-16">
+        <div class="rounded-3xl bg-gradient-to-br from-primary to-emerald-600 p-10 text-center text-white sm:p-16">
+          <h2 class="text-3xl font-bold">Track your money, plan your future.</h2>
+          <p class="mx-auto mt-3 max-w-md text-white/90">Ambil kendali atas keuanganmu hari ini. Gratis, cepat, dan dibuat untuk kamu.</p>
+          <div class="mt-8 flex justify-center gap-3">
+            <button class="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-emerald-700">Mulai Gratis</button>
+            <button class="rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">Lihat Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section divider -->
+    <div class="border-y border-border bg-muted/40 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tampilan Aplikasi</div>
+
+    <!-- ============================ APP FRAME ============================ -->
+    <div class="flex">
+      <!-- Sidebar -->
+      <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-card p-4 lg:flex">
+        <div class="mb-6 flex items-center gap-2 px-2">
+          <span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-5"></i></span>
+          <span class="text-lg font-extrabold tracking-tight">Money<span class="text-primary">gement</span></span>
+        </div>
+        <nav class="flex flex-1 flex-col gap-1 text-sm font-medium">
+          <a class="relative flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 font-semibold text-primary"><span class="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"></span><i data-lucide="layout-dashboard" class="size-[18px]"></i> Dashboard</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="arrow-left-right" class="size-[18px]"></i> Transaksi</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="wallet" class="size-[18px]"></i> Akun &amp; Dompet</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="piggy-bank" class="size-[18px]"></i> Budget</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="bar-chart-3" class="size-[18px]"></i> Analitik</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="scale" class="size-[18px]"></i> Net Worth</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="target" class="size-[18px]"></i> Tujuan</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground"><i data-lucide="repeat" class="size-[18px]"></i> Berulang</a>
+        </nav>
+        <a class="block rounded-xl bg-gradient-to-br from-primary to-emerald-600 p-4 text-white"><i data-lucide="sparkles" class="size-5"></i><p class="mt-2 text-sm font-semibold">Upgrade ke Pro</p><p class="mt-0.5 text-xs text-white/80">Akun & transaksi tak terbatas, analitik lanjutan.</p></a>
+        <div class="mt-3 flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+          <span class="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">RP</span>
+          <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Rafi Pratama</p><span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">Free</span></div>
+          <i data-lucide="log-out" class="size-4 text-muted-foreground"></i>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="min-w-0 flex-1">
+        <!-- Topbar -->
+        <header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur lg:px-8">
+          <div class="flex-1"></div>
+          <span class="flex size-9 items-center justify-center rounded-lg text-muted-foreground"><i data-lucide="moon" class="size-[18px]"></i></span>
+          <button class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm"><i data-lucide="plus" class="size-4"></i> Catat Transaksi</button>
+        </header>
+
+        <main class="mx-auto max-w-6xl space-y-12 px-4 py-8 lg:px-8">
+          <!-- ============ DASHBOARD ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">DASHBOARD</div>
+            <h1 class="text-2xl font-bold">Halo, Rafi 👋</h1>
+            <p class="mt-1 text-sm text-muted-foreground">Ringkasan keuanganmu — Mei 2026</p>
+
+            <!-- KPI -->
+            <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm font-medium text-muted-foreground">Total saldo</span><span class="flex size-9 items-center justify-center rounded-xl bg-muted text-primary"><i data-lucide="wallet" class="size-[18px]"></i></span></div><p class="mt-2.5 text-2xl font-bold">Rp9.750.000</p><p class="mt-1.5 text-xs text-muted-foreground">Saving rate 27%</p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm font-medium text-muted-foreground">Pemasukan</span><span class="flex size-9 items-center justify-center rounded-xl bg-muted text-emerald-600 dark:text-emerald-400"><i data-lucide="trending-up" class="size-[18px]"></i></span></div><p class="mt-2.5 text-2xl font-bold">Rp9.500.000</p><p class="mt-1.5"><span class="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><i data-lucide="arrow-up-right" class="size-3"></i>8%</span></p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm font-medium text-muted-foreground">Pengeluaran</span><span class="flex size-9 items-center justify-center rounded-xl bg-muted text-rose-600 dark:text-rose-400"><i data-lucide="trending-down" class="size-[18px]"></i></span></div><p class="mt-2.5 text-2xl font-bold">Rp5.084.000</p><p class="mt-1.5"><span class="inline-flex items-center gap-0.5 rounded-full bg-rose-500/10 px-1.5 py-0.5 text-xs font-semibold text-rose-600 dark:text-rose-400"><i data-lucide="arrow-up-right" class="size-3"></i>12%</span></p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center justify-between"><span class="text-sm font-medium text-muted-foreground">Net cashflow</span><span class="flex size-9 items-center justify-center rounded-xl bg-muted text-emerald-600 dark:text-emerald-400"><i data-lucide="scale" class="size-[18px]"></i></span></div><p class="mt-2.5 text-2xl font-bold">Rp4.416.000</p><p class="mt-1.5 text-xs text-muted-foreground">Surplus</p></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="mt-4 grid gap-4 lg:grid-cols-3">
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft lg:col-span-2">
+                <p class="font-semibold">Pemasukan vs Pengeluaran</p>
+                <!-- Bar chart -->
+                <div class="mt-5 flex h-56 items-end justify-between gap-3 border-b border-border pb-0">
+                  <!-- columns -->
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:120px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:70px"></div></div></div>
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:135px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:90px"></div></div></div>
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:110px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:80px"></div></div></div>
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:150px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:95px"></div></div></div>
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:140px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:88px"></div></div></div>
+                  <div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><div class="flex w-full items-end justify-center gap-1"><div class="w-1/3 rounded-t bg-emerald-500" style="height:158px"></div><div class="w-1/3 rounded-t bg-rose-500" style="height:100px"></div></div></div>
+                </div>
+                <div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>Des</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span></div>
+                <div class="mt-3 flex justify-center gap-4 text-xs"><span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-emerald-500"></span>Pemasukan</span><span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-rose-500"></span>Pengeluaran</span></div>
+              </div>
+
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <p class="font-semibold">Pengeluaran per kategori</p>
+                <div class="mt-4 flex items-center gap-4">
+                  <div class="relative size-32 shrink-0">
+                    <div class="size-32 rounded-full" style="background: conic-gradient(#a855f7 0 43%, #f97316 43% 68%, #ef4444 68% 83%, #3b82f6 83% 92%, #d946ef 92% 97%, #f43f5e 97% 100%)"></div>
+                    <div class="absolute inset-0 m-auto size-16 rounded-full bg-card"></div>
+                  </div>
+                  <ul class="space-y-1.5 text-xs">
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#a855f7"></span>Sewa / Kos</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#f97316"></span>Makan &amp; Minum</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#ef4444"></span>Belanja</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#3b82f6"></span>Transportasi</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#d946ef"></span>Hiburan</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#f43f5e"></span>Langganan</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insights -->
+            <p class="mb-3 mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Insight untukmu</p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="flex gap-3 rounded-2xl border border-rose-500/20 bg-rose-500/[0.07] p-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400"><i data-lucide="alert-triangle" class="size-5"></i></span><div><p class="text-sm font-semibold">Budget Langganan hampir habis</p><p class="mt-0.5 text-xs text-muted-foreground">Tersisa Rp24.000. Jatah harian Rp4.000.</p></div></div>
+              <div class="flex gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.07] p-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"><i data-lucide="piggy-bank" class="size-5"></i></span><div><p class="text-sm font-semibold">Saving rate 27% 🎉</p><p class="mt-0.5 text-xs text-muted-foreground">Kerja bagus! Kamu menyisihkan lebih dari seperempat pemasukan.</p></div></div>
+            </div>
+
+            <!-- Recent + side -->
+            <div class="mt-6 grid gap-4 lg:grid-cols-3">
+              <div class="lg:col-span-2">
+                <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Transaksi terakhir</p>
+                <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                  <!-- rows -->
+                  <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="utensils-crossed" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Makan siang</p><p class="truncate text-xs text-muted-foreground">GoPay · Makan &amp; Minum</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp45.000</span></div>
+                  <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#10b98120;color:#10b981"><i data-lucide="banknote" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Gaji bulanan</p><p class="truncate text-xs text-muted-foreground">BCA · Gaji</p></div><span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">+Rp8.000.000</span></div>
+                  <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#3b82f620;color:#3b82f6"><i data-lucide="car" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Gojek ke kantor</p><p class="truncate text-xs text-muted-foreground">GoPay · Transportasi</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp28.000</span></div>
+                  <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#7c3aed20;color:#7c3aed"><i data-lucide="arrow-left-right" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Top up reksa dana</p><p class="truncate text-xs text-muted-foreground">BCA → Bibit</p></div><span class="text-sm font-semibold">Rp500.000</span></div>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><p class="text-base font-semibold">Net Worth</p><p class="mt-2 text-2xl font-bold">Rp16.350.000</p><p class="mt-1 text-xs text-muted-foreground">Aset Rp18.400.000 · Utang Rp2.050.000</p></div>
+                <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                  <p class="text-base font-semibold">Budget bulan ini</p>
+                  <div class="mt-3 space-y-3">
+                    <div><div class="mb-1 flex justify-between text-xs"><span class="font-medium">Makan &amp; Minum</span><span class="text-muted-foreground">Rp1,25 jt / Rp1,5 jt</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-amber-500" style="width:83%"></div></div></div>
+                    <div><div class="mb-1 flex justify-between text-xs"><span class="font-medium">Transportasi</span><span class="text-muted-foreground">Rp480 rb / Rp700 rb</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width:68%"></div></div></div>
+                    <div><div class="mb-1 flex justify-between text-xs"><span class="font-medium">Langganan</span><span class="text-muted-foreground">Rp276 rb / Rp300 rb</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-rose-500" style="width:92%"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TRANSAKSI ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">TRANSAKSI</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Transaksi</h1><p class="mt-1 text-sm text-muted-foreground">142 transaksi</p></div>
+              <div class="flex gap-2">
+                <button class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-accent"><i data-lucide="scan-line" class="size-4"></i> Scan struk</button>
+                <button class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-accent"><i data-lucide="download" class="size-4"></i> CSV</button>
+                <button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><i data-lucide="plus" class="size-4"></i> Catat</button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="mt-5 space-y-3">
+              <div class="relative"><i data-lucide="search" class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"></i><input class="h-10 w-full rounded-md border border-border bg-background pl-9 text-sm" placeholder="Cari catatan, tag, kategori…" /></div>
+              <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div class="flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Semua tipe <i data-lucide="chevron-down" class="size-4"></i></div>
+                <div class="flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Semua akun <i data-lucide="chevron-down" class="size-4"></i></div>
+                <div class="flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Kategori <i data-lucide="chevron-down" class="size-4"></i></div>
+                <div class="flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Bulan <i data-lucide="chevron-down" class="size-4"></i></div>
+                <div class="flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Terbaru <i data-lucide="chevron-down" class="size-4"></i></div>
+              </div>
+            </div>
+
+            <!-- Ledger -->
+            <div class="mt-5 space-y-4">
+              <p class="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">Hari ini</p>
+              <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="utensils-crossed" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Makan siang</p><p class="truncate text-xs text-muted-foreground">GoPay · Makan &amp; Minum</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp45.000</span></div>
+                <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="coffee" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Kopi</p><p class="truncate text-xs text-muted-foreground">GoPay · Makan &amp; Minum</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp32.000</span></div>
+              </div>
+              <p class="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">Kemarin</p>
+              <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#a855f720;color:#a855f7"><i data-lucide="home" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Bayar kos</p><p class="truncate text-xs text-muted-foreground">BCA · Sewa / Kos</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp2.000.000</span></div>
+                <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#f43f5e20;color:#f43f5e"><i data-lucide="repeat" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Netflix</p><p class="truncate text-xs text-muted-foreground">BCA · Langganan</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp65.000</span></div>
+                <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-full" style="background:#10b98120;color:#10b981"><i data-lucide="banknote" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Project freelance</p><p class="truncate text-xs text-muted-foreground">BCA · Freelance</p></div><span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">+Rp1.500.000</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ NET WORTH ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">NET WORTH</div>
+            <h1 class="text-2xl font-bold">Net Worth</h1>
+            <p class="mt-1 text-sm text-muted-foreground">Kekayaan bersih = aset − utang.</p>
+
+            <div class="mt-4 rounded-2xl border border-border bg-card p-5 shadow-soft">
+              <div class="flex items-start justify-between">
+                <div><p class="text-sm text-muted-foreground">Kekayaan bersih</p><p class="mt-1 text-3xl font-bold">Rp16.350.000</p></div>
+                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">+8,4%</span>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-emerald-500/10 p-3"><p class="text-xs text-muted-foreground">Total aset</p><p class="font-semibold text-emerald-600 dark:text-emerald-400">Rp18.400.000</p></div>
+                <div class="rounded-xl bg-rose-500/10 p-3"><p class="text-xs text-muted-foreground">Total utang</p><p class="font-semibold text-rose-600 dark:text-rose-400">Rp2.050.000</p></div>
+              </div>
+            </div>
+
+            <!-- Tabs (static) -->
+            <div class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg bg-muted p-1 text-sm text-muted-foreground">
+              <span class="rounded-md bg-card px-3 py-1.5 font-medium text-foreground shadow-sm">Ringkasan</span>
+              <span class="px-3 py-1.5 font-medium">Aset</span>
+              <span class="px-3 py-1.5 font-medium">Utang</span>
+              <span class="px-3 py-1.5 font-medium">Investasi</span>
+            </div>
+
+            <div class="mt-4 grid gap-4 lg:grid-cols-2">
+              <!-- area chart -->
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <p class="font-semibold">Perkembangan net worth</p>
+                <svg viewBox="0 0 320 140" class="mt-4 w-full" preserveAspectRatio="none">
+                  <defs><linearGradient id="nw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.35" /><stop offset="100%" stop-color="#10b981" stop-opacity="0" /></linearGradient></defs>
+                  <path d="M0,110 L53,96 L106,100 L160,72 L213,60 L266,40 L320,28 L320,140 L0,140 Z" fill="url(#nw)" />
+                  <path d="M0,110 L53,96 L106,100 L160,72 L213,60 L266,40 L320,28" fill="none" stroke="#10b981" stroke-width="2.5" />
+                </svg>
+                <div class="mt-1 flex justify-between text-xs text-muted-foreground"><span>Des</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Kini</span></div>
+              </div>
+
+              <!-- allocation donut -->
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <p class="font-semibold">Alokasi aset</p>
+                <div class="mt-4 flex items-center gap-4">
+                  <div class="relative size-32 shrink-0">
+                    <div class="size-32 rounded-full" style="background: conic-gradient(#1e40af 0 38%, #7c3aed 38% 62%, #16a34a 62% 75%, #f59e0b 75% 88%, #0ea5e9 88% 100%)"></div>
+                    <div class="absolute inset-0 m-auto size-16 rounded-full bg-card"></div>
+                  </div>
+                  <ul class="space-y-1.5 text-xs">
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#1e40af"></span>Rekening Bank</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#7c3aed"></span>Investasi</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#16a34a"></span>Emas</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#f59e0b"></span>Saham</li>
+                    <li class="flex items-center gap-2"><span class="size-2 rounded-full" style="background:#0ea5e9"></span>E-Wallet</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- asset rows -->
+            <div class="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+              <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground"><i data-lucide="banknote" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="text-sm font-medium">BCA</p><p class="text-xs text-muted-foreground">Rekening Bank</p></div><span class="text-sm font-semibold">Rp7.200.000</span></div>
+              <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground"><i data-lucide="scale" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="text-sm font-medium">Emas Antam 5gr</p><p class="text-xs text-muted-foreground">Emas</p></div><span class="text-sm font-semibold">Rp6.200.000</span></div>
+              <div class="flex items-center gap-3 px-3 py-2.5"><span class="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground"><i data-lucide="trending-up" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="text-sm font-medium">Portofolio Saham IDX</p><p class="text-xs text-muted-foreground">Saham</p></div><span class="text-sm font-semibold">Rp4.300.000</span></div>
+            </div>
+          </section>
+
+          <!-- ============ AKUN & DOMPET ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">AKUN &amp; DOMPET</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Akun &amp; Dompet</h1><p class="mt-1 text-sm text-muted-foreground">4/3 akun terpakai (paket Free).</p></div>
+              <button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><i data-lucide="plus" class="size-4"></i> Tambah</button>
+            </div>
+            <div class="mt-6 rounded-2xl bg-gradient-to-br from-primary to-emerald-600 p-5 text-white"><p class="text-sm text-white/80">Total saldo</p><p class="mt-1 text-3xl font-bold">Rp9.750.000</p></div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#1e40af1a;color:#1e40af"><i data-lucide="landmark" class="size-5"></i></span><div><p class="font-medium">BCA</p><span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">Rekening Bank</span></div></div><p class="mt-3 text-2xl font-bold">Rp7.200.000</p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#0ea5e91a;color:#0ea5e9"><i data-lucide="wallet" class="size-5"></i></span><div><p class="font-medium">GoPay</p><span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">E-Wallet</span></div></div><p class="mt-3 text-2xl font-bold">Rp1.840.000</p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#16a34a1a;color:#16a34a"><i data-lucide="banknote" class="size-5"></i></span><div><p class="font-medium">Tunai</p><span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">Tunai</span></div></div><p class="mt-3 text-2xl font-bold">Rp980.000</p></div>
+              <div class="card-hover rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#7c3aed1a;color:#7c3aed"><i data-lucide="trending-up" class="size-5"></i></span><div><p class="font-medium">Bibit</p><span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">Investasi</span></div></div><p class="mt-3 text-2xl font-bold">Rp5.000.000</p></div>
+            </div>
+          </section>
+
+          <!-- ============ BUDGET ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">BUDGET</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Budget</h1><p class="mt-1 text-sm text-muted-foreground">Atur batas pengeluaran per kategori tiap bulan.</p></div>
+              <button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><i data-lucide="plus" class="size-4"></i> Tambah</button>
+            </div>
+            <div class="mt-4 flex items-center justify-between rounded-xl border border-border bg-card p-2"><span class="flex size-9 items-center justify-center rounded-md hover:bg-accent"><i data-lucide="chevron-left" class="size-5"></i></span><span class="font-medium">Mei 2026</span><span class="flex size-9 items-center justify-center rounded-md hover:bg-accent"><i data-lucide="chevron-right" class="size-5"></i></span></div>
+            <div class="mt-4 rounded-2xl border border-border bg-card p-5 shadow-soft"><div class="flex items-end justify-between"><div><p class="text-sm text-muted-foreground">Total terpakai</p><p class="text-2xl font-bold">Rp2.756.000</p></div><p class="text-sm text-muted-foreground">dari Rp3.900.000</p></div><div class="mt-3 h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width:71%"></div></div></div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg" style="background:#f973161a;color:#f97316"><i data-lucide="utensils-crossed" class="size-4"></i></span><div><p class="font-medium">Makan &amp; Minum</p><span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">Hampir habis</span></div></div><div class="mt-3"><div class="mb-1 flex justify-between text-sm"><span class="font-medium">Rp1.250.000</span><span class="text-muted-foreground">/ Rp1.500.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-amber-500" style="width:83%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>Sisa Rp250.000</span><span>Jatah/hari Rp50.000</span></div></div></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg" style="background:#3b82f61a;color:#3b82f6"><i data-lucide="car" class="size-4"></i></span><div><p class="font-medium">Transportasi</p><span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">Aman</span></div></div><div class="mt-3"><div class="mb-1 flex justify-between text-sm"><span class="font-medium">Rp480.000</span><span class="text-muted-foreground">/ Rp700.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width:68%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>Sisa Rp220.000</span><span>Jatah/hari Rp44.000</span></div></div></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg" style="background:#ef44441a;color:#ef4444"><i data-lucide="shopping-bag" class="size-4"></i></span><div><p class="font-medium">Belanja</p><span class="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-medium text-rose-700 dark:bg-rose-500/15 dark:text-rose-400">Over budget</span></div></div><div class="mt-3"><div class="mb-1 flex justify-between text-sm"><span class="font-medium">Rp1.150.000</span><span class="text-muted-foreground">/ Rp1.000.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-rose-500" style="width:100%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>Lebih Rp150.000</span><span>Jatah/hari Rp0</span></div></div></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-lg" style="background:#f43f5e1a;color:#f43f5e"><i data-lucide="repeat" class="size-4"></i></span><div><p class="font-medium">Langganan</p><span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">Hampir habis</span></div></div><div class="mt-3"><div class="mb-1 flex justify-between text-sm"><span class="font-medium">Rp276.000</span><span class="text-muted-foreground">/ Rp300.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-amber-500" style="width:92%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>Sisa Rp24.000</span><span>Jatah/hari Rp4.000</span></div></div></div>
+            </div>
+          </section>
+
+          <!-- ============ ANALITIK ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">ANALITIK</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Analitik</h1><p class="mt-1 text-sm text-muted-foreground">Pahami ke mana uangmu pergi.</p></div>
+              <div class="flex gap-2"><div class="flex h-10 w-36 items-center justify-between rounded-md border border-border bg-background px-3 text-sm text-muted-foreground">Bulan ini <i data-lucide="chevron-down" class="size-4"></i></div><button class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-accent"><i data-lucide="file-down" class="size-4"></i> PDF</button></div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><p class="text-xs text-muted-foreground">Pemasukan</p><p class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">Rp9.500.000</p></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><p class="text-xs text-muted-foreground">Pengeluaran</p><p class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400">Rp5.084.000</p></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><p class="text-xs text-muted-foreground">Selisih</p><p class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">Rp4.416.000</p></div>
+            </div>
+            <div class="mt-4 grid gap-4 lg:grid-cols-2">
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <p class="font-semibold">Top 5 kategori</p>
+                <div class="mt-4 space-y-3 text-sm">
+                  <div><div class="mb-1 flex items-center justify-between"><span class="flex items-center gap-2"><span class="flex size-6 items-center justify-center rounded-md" style="background:#a855f71a;color:#a855f7"><i data-lucide="home" class="size-3.5"></i></span>Sewa / Kos</span><span class="font-medium">Rp2.200.000</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full" style="width:100%;background:#a855f7"></div></div></div>
+                  <div><div class="mb-1 flex items-center justify-between"><span class="flex items-center gap-2"><span class="flex size-6 items-center justify-center rounded-md" style="background:#f973161a;color:#f97316"><i data-lucide="utensils-crossed" class="size-3.5"></i></span>Makan &amp; Minum</span><span class="font-medium">Rp1.250.000</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full" style="width:57%;background:#f97316"></div></div></div>
+                  <div><div class="mb-1 flex items-center justify-between"><span class="flex items-center gap-2"><span class="flex size-6 items-center justify-center rounded-md" style="background:#ef44441a;color:#ef4444"><i data-lucide="shopping-bag" class="size-3.5"></i></span>Belanja</span><span class="font-medium">Rp750.000</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full" style="width:34%;background:#ef4444"></div></div></div>
+                  <div><div class="mb-1 flex items-center justify-between"><span class="flex items-center gap-2"><span class="flex size-6 items-center justify-center rounded-md" style="background:#3b82f61a;color:#3b82f6"><i data-lucide="car" class="size-3.5"></i></span>Transportasi</span><span class="font-medium">Rp480.000</span></div><div class="h-2 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full" style="width:22%;background:#3b82f6"></div></div></div>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <p class="font-semibold">Transaksi terbesar</p>
+                <ul class="mt-3 divide-y divide-border text-sm">
+                  <li class="flex items-center justify-between py-2"><span>Bayar kos</span><span class="font-medium text-rose-600 dark:text-rose-400">Rp2.000.000</span></li>
+                  <li class="flex items-center justify-between py-2"><span>Belanja online</span><span class="font-medium text-rose-600 dark:text-rose-400">Rp750.000</span></li>
+                  <li class="flex items-center justify-between py-2"><span>Cicilan paylater</span><span class="font-medium text-rose-600 dark:text-rose-400">Rp400.000</span></li>
+                  <li class="flex items-center justify-between py-2"><span>Internet &amp; listrik</span><span class="font-medium text-rose-600 dark:text-rose-400">Rp350.000</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TUJUAN ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">TUJUAN</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Tujuan Keuangan</h1><p class="mt-1 text-sm text-muted-foreground">Wujudkan impian finansialmu, selangkah demi selangkah.</p></div>
+              <button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><i data-lucide="plus" class="size-4"></i> Tambah</button>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#10b9811a;color:#10b981"><i data-lucide="target" class="size-5"></i></span><div><p class="font-semibold">Dana Darurat</p><p class="text-xs text-muted-foreground">Target 1 Mei 2027</p></div></div><div class="mt-4"><div class="mb-1.5 flex items-end justify-between"><span class="text-lg font-bold">Rp9.500.000</span><span class="text-sm text-muted-foreground">/ Rp30.000.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width:32%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>32% tercapai</span><span>Saran Rp1.708.000/bln · 12 bln lagi</span></div></div><button class="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-semibold hover:bg-accent"><i data-lucide="plus" class="size-4"></i> Tambah tabungan</button></div>
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#3b82f61a;color:#3b82f6"><i data-lucide="target" class="size-5"></i></span><div><p class="font-semibold">Beli Laptop</p><p class="text-xs text-muted-foreground">Target 1 Nov 2026</p></div></div><div class="mt-4"><div class="mb-1.5 flex items-end justify-between"><span class="text-lg font-bold">Rp5.200.000</span><span class="text-sm text-muted-foreground">/ Rp18.000.000</span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style="width:29%"></div></div><div class="mt-2 flex justify-between text-xs text-muted-foreground"><span>29% tercapai</span><span>Saran Rp2.133.000/bln · 6 bln lagi</span></div></div><button class="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-semibold hover:bg-accent"><i data-lucide="plus" class="size-4"></i> Tambah tabungan</button></div>
+            </div>
+          </section>
+
+          <!-- ============ BERULANG ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">BERULANG</div>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><h1 class="text-2xl font-bold">Transaksi Berulang</h1><p class="mt-1 text-sm text-muted-foreground">Gaji, cicilan, langganan — catat sekali, jalan terus.</p></div>
+              <button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><i data-lucide="plus" class="size-4"></i> Tambah</button>
+            </div>
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#10b9811a;color:#10b981"><i data-lucide="banknote" class="size-5"></i></span><div><p class="font-medium">Gaji bulanan</p><p class="text-xs text-muted-foreground">Pemasukan · Bulanan</p></div></div><div class="mt-3 flex items-end justify-between"><span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">Rp8.000.000</span><span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"><i data-lucide="zap" class="size-3"></i> Otomatis</span></div><button class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-semibold hover:bg-accent"><i data-lucide="plus" class="size-4"></i> Catat sekarang</button></div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl" style="background:#f43f5e1a;color:#f43f5e"><i data-lucide="repeat" class="size-5"></i></span><div><p class="font-medium">Netflix</p><p class="text-xs text-muted-foreground">Pengeluaran · Bulanan</p></div></div><div class="mt-3 flex items-end justify-between"><span class="text-xl font-bold text-rose-600 dark:text-rose-400">Rp65.000</span><span class="inline-flex items-center gap-1 text-xs text-muted-foreground"><i data-lucide="calendar-clock" class="size-3.5"></i> 3 Jun 2026</span></div><button class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-semibold hover:bg-accent"><i data-lucide="plus" class="size-4"></i> Catat sekarang</button></div>
+            </div>
+          </section>
+
+          <!-- ============ PENGATURAN ============ -->
+          <section>
+            <div class="mb-5 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">PENGATURAN</div>
+            <h1 class="text-2xl font-bold">Pengaturan</h1>
+            <p class="mt-1 text-sm text-muted-foreground">Kelola profil, paket, dan data.</p>
+            <div class="mt-6 space-y-6">
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><p class="font-semibold">Profil</p><div class="mt-4 grid gap-4 sm:grid-cols-2"><div><label class="text-sm font-medium">Nama</label><div class="mt-1.5 h-10 rounded-md border border-border bg-background px-3 text-sm leading-10">Rafi Pratama</div></div><div><label class="text-sm font-medium">Email</label><div class="mt-1.5 h-10 rounded-md border border-border bg-muted px-3 text-sm leading-10 text-muted-foreground">demo@moneygement.app</div></div><div><label class="text-sm font-medium">Mata uang</label><div class="mt-1.5 flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm leading-10">Rupiah (IDR) <i data-lucide="chevron-down" class="size-4 text-muted-foreground"></i></div></div><div><label class="text-sm font-medium">Pemasukan bulanan</label><div class="mt-1.5 h-10 rounded-md border border-border bg-background px-3 text-sm leading-10">Rp8.000.000</div></div></div><button class="mt-4 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Simpan profil</button></div>
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><p class="font-semibold">Paket</p><div class="mt-3 flex items-center justify-between"><div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><i data-lucide="sparkles" class="size-5"></i></span><div><p class="font-medium">Paket Free</p><p class="text-sm text-muted-foreground">3 akun, 100 transaksi/bulan.</p></div></div><button class="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Upgrade ke Pro</button></div></div>
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-soft"><p class="font-semibold">Kategori</p><p class="mb-2 mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">Pengeluaran</p><div class="flex flex-wrap gap-2 text-sm">
+                <span class="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-2"><span class="flex size-6 items-center justify-center rounded-full" style="background:#f973161a;color:#f97316"><i data-lucide="utensils-crossed" class="size-3.5"></i></span>Makan &amp; Minum</span>
+                <span class="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-2"><span class="flex size-6 items-center justify-center rounded-full" style="background:#3b82f61a;color:#3b82f6"><i data-lucide="car" class="size-3.5"></i></span>Transportasi</span>
+                <span class="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-2"><span class="flex size-6 items-center justify-center rounded-full" style="background:#a855f71a;color:#a855f7"><i data-lucide="home" class="size-3.5"></i></span>Sewa / Kos</span>
+                <span class="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-2"><span class="flex size-6 items-center justify-center rounded-full" style="background:#ef44441a;color:#ef4444"><i data-lucide="shopping-bag" class="size-3.5"></i></span>Belanja</span>
+              </div></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============================ PRICING ============================ -->
+    <div class="border-y border-border bg-muted/40 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Halaman Harga</div>
+    <section class="mx-auto max-w-5xl px-4 py-12">
+      <div class="text-center">
+        <h1 class="text-3xl font-bold">Pilih paket yang pas untukmu</h1>
+        <p class="mt-3 text-muted-foreground">Mulai gratis selamanya. Upgrade kapan saja untuk fitur lengkap.</p>
+        <div class="mt-6 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1 text-sm"><span class="rounded-full bg-primary px-4 py-1.5 font-medium text-primary-foreground">Bulanan</span><span class="px-4 py-1.5 font-medium text-muted-foreground">Tahunan <span class="text-emerald-600 dark:text-emerald-400">hemat 25%</span></span></div>
+      </div>
+      <div class="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+        <div class="rounded-2xl border border-border bg-card p-6"><p class="font-semibold">Free</p><p class="mt-2 text-3xl font-bold">Rp0</p><p class="mt-1 text-sm text-muted-foreground">Untuk mulai mencatat &amp; budgeting.</p><div class="mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 py-2.5 text-sm font-semibold text-primary"><i data-lucide="check" class="size-4"></i> Paket aktif</div><ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>3 akun / dompet</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>100 transaksi / bulan</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Dashboard &amp; budget</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Export CSV</li></ul></div>
+        <div class="relative rounded-2xl border-2 border-primary bg-card p-6 shadow-lift"><span class="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"><i data-lucide="sparkles" class="size-3"></i> Paling populer</span><p class="font-semibold">Pro</p><p class="mt-2 text-3xl font-bold">Rp39.000<span class="text-base font-normal text-muted-foreground">/bln</span></p><p class="mt-1 text-sm text-muted-foreground">Ditagih bulanan</p><button class="mt-5 w-full rounded-lg bg-gradient-to-br from-primary to-emerald-600 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20">Upgrade ke Pro</button><ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Akun &amp; transaksi tak terbatas</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Analitik lanjutan &amp; insight</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Scan struk (OCR)</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Tracking investasi</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Transaksi berulang otomatis</li><li class="flex items-center gap-2"><i data-lucide="check" class="size-4 text-primary"></i>Export PDF &amp; video recap</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ============================ LOGIN ============================ -->
+    <div class="border-y border-border bg-muted/40 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Masuk / Daftar</div>
+    <section class="bg-muted/30 px-4 py-16">
+      <div class="mx-auto w-full max-w-sm">
+        <div class="mb-6 flex justify-center"><div class="flex items-center gap-2"><span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-5"></i></span><span class="text-lg font-extrabold tracking-tight">Money<span class="text-primary">gement</span></span></div></div>
+        <div class="rounded-2xl border border-border bg-card p-6 shadow-soft">
+          <h1 class="text-xl font-bold">Masuk ke akunmu</h1>
+          <p class="mt-1 text-sm text-muted-foreground">Lanjutkan mengelola keuanganmu.</p>
+          <div class="mt-6 space-y-4">
+            <div><label class="text-sm font-medium">Email</label><div class="mt-1.5 h-10 rounded-md border border-border bg-background px-3 text-sm leading-10 text-muted-foreground">kamu@email.com</div></div>
+            <div><div class="flex items-center justify-between"><label class="text-sm font-medium">Password</label><span class="text-xs text-primary">Lupa password?</span></div><div class="mt-1.5 h-10 rounded-md border border-border bg-background px-3 text-sm leading-10 text-muted-foreground">••••••••</div></div>
+            <button class="h-10 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground">Masuk</button>
+          </div>
+          <div class="my-4 flex items-center gap-3 text-xs text-muted-foreground"><span class="h-px flex-1 bg-border"></span> atau <span class="h-px flex-1 bg-border"></span></div>
+          <button class="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-border text-sm font-semibold">Masuk dengan Google</button>
+          <button class="mt-2 h-10 w-full rounded-lg text-sm font-semibold text-muted-foreground hover:bg-accent">Coba demo dengan data contoh</button>
+        </div>
+        <p class="mt-6 text-center text-sm text-muted-foreground">Belum punya akun? <span class="font-medium text-primary">Daftar gratis</span></p>
+      </div>
+    </section>
+
+    <!-- ============================ ONBOARDING ============================ -->
+    <div class="border-y border-border bg-muted/40 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Onboarding</div>
+    <section class="bg-muted/30 px-4 py-16">
+      <div class="mx-auto w-full max-w-md">
+        <div class="mb-6 flex justify-center"><div class="flex items-center gap-2"><span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-5"></i></span><span class="text-lg font-extrabold tracking-tight">Money<span class="text-primary">gement</span></span></div></div>
+        <div class="mb-4 flex gap-1.5"><div class="h-1.5 flex-1 rounded-full bg-primary"></div><div class="h-1.5 flex-1 rounded-full bg-primary"></div><div class="h-1.5 flex-1 rounded-full bg-muted"></div></div>
+        <div class="rounded-2xl border border-border bg-card p-6 shadow-soft">
+          <h1 class="text-xl font-bold">Apa tujuan keuangan utamamu?</h1>
+          <p class="mt-1 text-sm text-muted-foreground">Kami sesuaikan saran dan dashboard dengan tujuanmu.</p>
+          <div class="mt-6 grid gap-2.5 text-sm font-medium">
+            <button class="flex items-center justify-between rounded-xl border border-primary bg-primary/5 p-3.5 text-left">Mengontrol pengeluaran <i data-lucide="check" class="size-4 text-primary"></i></button>
+            <button class="flex items-center justify-between rounded-xl border border-border p-3.5 text-left hover:bg-accent">Menabung</button>
+            <button class="flex items-center justify-between rounded-xl border border-border p-3.5 text-left hover:bg-accent">Melunasi utang</button>
+            <button class="flex items-center justify-between rounded-xl border border-border p-3.5 text-left hover:bg-accent">Investasi</button>
+            <button class="flex items-center justify-between rounded-xl border border-border p-3.5 text-left hover:bg-accent">Melacak aset</button>
+          </div>
+          <div class="mt-6 flex items-center justify-between"><span class="text-sm font-semibold text-muted-foreground">Kembali</span><button class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Lanjut <i data-lucide="arrow-right" class="size-4"></i></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MOBILE VIEW ============================ -->
+    <div class="border-y border-border bg-muted/40 py-3 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tampilan Mobile</div>
+    <section class="px-4 py-12">
+      <p class="text-center text-sm text-muted-foreground">Mobile-first: bottom-nav + tombol Catat (FAB) di tengah, dan dialog jadi bottom-sheet.</p>
+      <div class="mx-auto mt-8 flex max-w-6xl flex-wrap items-start justify-center gap-8">
+
+        <!-- Phone 1: Dashboard -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex h-[720px] w-[330px] max-w-full flex-col overflow-hidden rounded-[2.2rem] border-[8px] border-foreground/15 bg-background shadow-lift">
+            <header class="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4">
+              <i data-lucide="menu" class="size-5 text-muted-foreground"></i>
+              <span class="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-4"></i></span>
+              <div class="flex-1"></div>
+              <i data-lucide="moon" class="size-[18px] text-muted-foreground"></i>
+              <button class="inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground"><i data-lucide="plus" class="size-3.5"></i> Catat</button>
+            </header>
+            <main class="flex-1 space-y-4 overflow-y-auto p-4">
+              <div><h1 class="text-lg font-bold">Halo, Rafi 👋</h1><p class="text-xs text-muted-foreground">Ringkasan — Mei 2026</p></div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><div class="flex items-center justify-between"><span class="text-xs text-muted-foreground">Total saldo</span><span class="flex size-7 items-center justify-center rounded-lg bg-muted text-primary"><i data-lucide="wallet" class="size-3.5"></i></span></div><p class="mt-1.5 text-lg font-bold">Rp9,75 jt</p></div>
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><div class="flex items-center justify-between"><span class="text-xs text-muted-foreground">Pemasukan</span><span class="flex size-7 items-center justify-center rounded-lg bg-muted text-emerald-600 dark:text-emerald-400"><i data-lucide="trending-up" class="size-3.5"></i></span></div><p class="mt-1.5 text-lg font-bold">Rp9,5 jt</p></div>
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><div class="flex items-center justify-between"><span class="text-xs text-muted-foreground">Pengeluaran</span><span class="flex size-7 items-center justify-center rounded-lg bg-muted text-rose-600 dark:text-rose-400"><i data-lucide="trending-down" class="size-3.5"></i></span></div><p class="mt-1.5 text-lg font-bold">Rp5,08 jt</p></div>
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><div class="flex items-center justify-between"><span class="text-xs text-muted-foreground">Cashflow</span><span class="flex size-7 items-center justify-center rounded-lg bg-muted text-emerald-600 dark:text-emerald-400"><i data-lucide="scale" class="size-3.5"></i></span></div><p class="mt-1.5 text-lg font-bold">Rp4,42 jt</p></div>
+              </div>
+              <div class="rounded-2xl border border-border bg-card p-4 shadow-soft">
+                <p class="text-sm font-semibold">Pemasukan vs Pengeluaran</p>
+                <div class="mt-3 flex h-24 items-end justify-between gap-2 border-b border-border">
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:70px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:40px"></div></div>
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:80px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:52px"></div></div>
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:64px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:46px"></div></div>
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:88px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:55px"></div></div>
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:82px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:50px"></div></div>
+                  <div class="flex w-full items-end justify-center gap-0.5"><div class="w-1.5 rounded-t bg-emerald-500" style="height:92px"></div><div class="w-1.5 rounded-t bg-rose-500" style="height:58px"></div></div>
+                </div>
+                <div class="mt-2 flex justify-between text-[10px] text-muted-foreground"><span>Des</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span></div>
+              </div>
+              <div class="flex gap-2.5 rounded-2xl border border-amber-500/20 bg-amber-500/[0.07] p-3"><span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400"><i data-lucide="alert-triangle" class="size-4"></i></span><div><p class="text-xs font-semibold">Budget Langganan hampir habis</p><p class="text-[11px] text-muted-foreground">Tersisa Rp24.000.</p></div></div>
+              <div>
+                <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Transaksi terakhir</p>
+                <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                  <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="utensils-crossed" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Makan siang</p><p class="truncate text-[11px] text-muted-foreground">GoPay</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp45rb</span></div>
+                  <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#10b98120;color:#10b981"><i data-lucide="banknote" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Gaji bulanan</p><p class="truncate text-[11px] text-muted-foreground">BCA</p></div><span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">+Rp8jt</span></div>
+                  <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#3b82f620;color:#3b82f6"><i data-lucide="car" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Gojek</p><p class="truncate text-[11px] text-muted-foreground">GoPay</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp28rb</span></div>
+                </div>
+              </div>
+            </main>
+            <nav class="flex shrink-0 items-center justify-around border-t border-border bg-card px-2 py-1.5">
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-primary"><i data-lucide="layout-dashboard" class="size-5"></i>Beranda</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="arrow-left-right" class="size-5"></i>Transaksi</span>
+              <span class="-mt-6 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background"><i data-lucide="plus" class="size-6"></i></span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="piggy-bank" class="size-5"></i>Budget</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="bar-chart-3" class="size-5"></i>Analitik</span>
+            </nav>
+          </div>
+          <span class="text-xs font-medium text-muted-foreground">Dashboard</span>
+        </div>
+
+        <!-- Phone 2: Transaksi -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex h-[720px] w-[330px] max-w-full flex-col overflow-hidden rounded-[2.2rem] border-[8px] border-foreground/15 bg-background shadow-lift">
+            <header class="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4">
+              <i data-lucide="menu" class="size-5 text-muted-foreground"></i>
+              <span class="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-4"></i></span>
+              <div class="flex-1"></div>
+              <i data-lucide="moon" class="size-[18px] text-muted-foreground"></i>
+              <button class="inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground"><i data-lucide="plus" class="size-3.5"></i> Catat</button>
+            </header>
+            <main class="flex-1 space-y-3 overflow-y-auto p-4">
+              <div><h1 class="text-lg font-bold">Transaksi</h1><p class="text-xs text-muted-foreground">142 transaksi</p></div>
+              <div class="relative"><i data-lucide="search" class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"></i><input class="h-9 w-full rounded-md border border-border bg-background pl-9 text-sm" placeholder="Cari…" /></div>
+              <div class="no-scrollbar flex gap-2 overflow-x-auto pb-1 text-xs">
+                <span class="flex shrink-0 items-center gap-1 rounded-full border border-border px-3 py-1.5 text-muted-foreground">Semua tipe <i data-lucide="chevron-down" class="size-3"></i></span>
+                <span class="flex shrink-0 items-center gap-1 rounded-full border border-border px-3 py-1.5 text-muted-foreground">Semua akun <i data-lucide="chevron-down" class="size-3"></i></span>
+                <span class="flex shrink-0 items-center gap-1 rounded-full border border-border px-3 py-1.5 text-muted-foreground">Bulan ini <i data-lucide="chevron-down" class="size-3"></i></span>
+              </div>
+              <p class="px-1 pt-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Hari ini</p>
+              <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="utensils-crossed" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Makan siang</p><p class="truncate text-[11px] text-muted-foreground">GoPay · Makan &amp; Minum</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp45.000</span></div>
+                <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#f9731620;color:#f97316"><i data-lucide="coffee" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Kopi</p><p class="truncate text-[11px] text-muted-foreground">GoPay · Makan &amp; Minum</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp32.000</span></div>
+              </div>
+              <p class="px-1 pt-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Kemarin</p>
+              <div class="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#a855f720;color:#a855f7"><i data-lucide="home" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Bayar kos</p><p class="truncate text-[11px] text-muted-foreground">BCA · Sewa / Kos</p></div><span class="text-sm font-semibold text-rose-600 dark:text-rose-400">-Rp2.000.000</span></div>
+                <div class="flex items-center gap-2.5 px-3 py-2"><span class="flex size-8 items-center justify-center rounded-full" style="background:#10b98120;color:#10b981"><i data-lucide="banknote" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">Project freelance</p><p class="truncate text-[11px] text-muted-foreground">BCA · Freelance</p></div><span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">+Rp1.500.000</span></div>
+              </div>
+            </main>
+            <nav class="flex shrink-0 items-center justify-around border-t border-border bg-card px-2 py-1.5">
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="layout-dashboard" class="size-5"></i>Beranda</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-primary"><i data-lucide="arrow-left-right" class="size-5"></i>Transaksi</span>
+              <span class="-mt-6 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background"><i data-lucide="plus" class="size-6"></i></span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="piggy-bank" class="size-5"></i>Budget</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="bar-chart-3" class="size-5"></i>Analitik</span>
+            </nav>
+          </div>
+          <span class="text-xs font-medium text-muted-foreground">Transaksi</span>
+        </div>
+
+        <!-- Phone 3: Bottom sheet (Catat Transaksi) -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="relative flex h-[720px] w-[330px] max-w-full flex-col overflow-hidden rounded-[2.2rem] border-[8px] border-foreground/15 bg-background shadow-lift">
+            <header class="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4">
+              <i data-lucide="menu" class="size-5 text-muted-foreground"></i>
+              <span class="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="wallet" class="size-4"></i></span>
+              <div class="flex-1"></div>
+              <button class="inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground"><i data-lucide="plus" class="size-3.5"></i> Catat</button>
+            </header>
+            <main class="flex-1 space-y-2.5 overflow-hidden p-4">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><span class="text-xs text-muted-foreground">Total saldo</span><p class="mt-1.5 text-lg font-bold">Rp9,75 jt</p></div>
+                <div class="rounded-2xl border border-border bg-card p-3 shadow-soft"><span class="text-xs text-muted-foreground">Cashflow</span><p class="mt-1.5 text-lg font-bold">Rp4,42 jt</p></div>
+              </div>
+            </main>
+            <nav class="flex shrink-0 items-center justify-around border-t border-border bg-card px-2 py-1.5">
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="layout-dashboard" class="size-5"></i>Beranda</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="arrow-left-right" class="size-5"></i>Transaksi</span>
+              <span class="-mt-6 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background"><i data-lucide="plus" class="size-6"></i></span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="piggy-bank" class="size-5"></i>Budget</span>
+              <span class="flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-muted-foreground"><i data-lucide="bar-chart-3" class="size-5"></i>Analitik</span>
+            </nav>
+            <!-- overlay + sheet -->
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="absolute inset-x-0 bottom-0 max-h-[88%] overflow-y-auto rounded-t-2xl border-t border-border bg-card p-4">
+              <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-muted-foreground/30"></div>
+              <h2 class="text-base font-semibold">Catat Transaksi</h2>
+              <div class="mt-4 grid grid-cols-3 gap-2 text-xs font-semibold">
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-rose-500 bg-rose-500/10 py-2 text-rose-600 dark:text-rose-400"><i data-lucide="arrow-down-left" class="size-4"></i>Pengeluaran</span>
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-border py-2 text-muted-foreground"><i data-lucide="arrow-up-right" class="size-4"></i>Pemasukan</span>
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-border py-2 text-muted-foreground"><i data-lucide="arrow-left-right" class="size-4"></i>Transfer</span>
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-border py-2 text-muted-foreground"><i data-lucide="piggy-bank" class="size-4"></i>Menabung</span>
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-border py-2 text-muted-foreground"><i data-lucide="line-chart" class="size-4"></i>Investasi</span>
+                <span class="flex flex-col items-center gap-1 rounded-xl border border-border py-2 text-muted-foreground"><i data-lucide="receipt" class="size-4"></i>Utang</span>
+              </div>
+              <div class="mt-4">
+                <label class="text-sm font-medium">Jumlah</label>
+                <div class="relative mt-1.5"><span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-semibold text-muted-foreground">Rp</span><div class="h-14 rounded-md border border-border bg-background pl-11 text-2xl font-bold leading-[3.5rem]">45.000</div></div>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-3">
+                <div><label class="text-sm font-medium">Akun</label><div class="mt-1.5 flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm">GoPay <i data-lucide="chevron-down" class="size-4 text-muted-foreground"></i></div></div>
+                <div><label class="text-sm font-medium">Kategori</label><div class="mt-1.5 flex h-10 items-center justify-between rounded-md border border-border bg-background px-3 text-sm">Makan &amp; Minum <i data-lucide="chevron-down" class="size-4 text-muted-foreground"></i></div></div>
+              </div>
+              <div class="mt-4 flex justify-end gap-2">
+                <button class="h-10 rounded-lg border border-border px-4 text-sm font-semibold">Batal</button>
+                <button class="h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Tambah</button>
+              </div>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-muted-foreground">Catat transaksi (bottom-sheet)</span>
+        </div>
+
+      </div>
+    </section>
+
+    <script>
+      const root = document.documentElement;
+      function setTheme(dark) {
+        root.classList.toggle("dark", dark);
+        try { localStorage.setItem("mg-mock-theme", dark ? "dark" : "light"); } catch (e) {}
+        const ic = document.getElementById("themeIcon");
+        ic.setAttribute("data-lucide", dark ? "sun" : "moon");
+        if (window.lucide) lucide.createIcons();
+      }
+      setTheme(localStorage.getItem("mg-mock-theme") === "dark");
+      document.getElementById("themeBtn").addEventListener("click", () =>
+        setTheme(!root.classList.contains("dark")),
+      );
+      // render icons
+      window.addEventListener("load", () => window.lucide && lucide.createIcons());
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

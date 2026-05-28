@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 30% 99%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 160 84% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 25% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --subtle: 210 40% 98%;
+
+    --accent: 160 40% 95%;
+    --accent-foreground: 160 84% 22%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 36%;
+    --warning: 38 92% 50%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 160 84% 36%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 222 24% 8%;
+    --foreground: 210 30% 96%;
+
+    --card: 222 22% 12%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 222 22% 12%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 158 70% 45%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 22% 17%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 217 20% 16%;
+    --muted-foreground: 217 14% 62%;
+
+    --subtle: 217 20% 14%;
+
+    --accent: 217 22% 18%;
+    --accent-foreground: 158 70% 70%;
+
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 158 70% 45%;
+    --warning: 38 92% 55%;
+
+    --border: 217 19% 22%;
+    --input: 217 19% 22%;
+    --ring: 158 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.018em;
+  }
+}
+
+@layer components {
+  /* Translucent tinted panels that read well in both light and dark. */
+  .surface-success {
+    @apply bg-emerald-500/10 text-emerald-700 dark:text-emerald-300;
+  }
+  .surface-danger {
+    @apply bg-rose-500/10 text-rose-700 dark:text-rose-300;
+  }
+  .surface-warning {
+    @apply bg-amber-500/10 text-amber-700 dark:text-amber-300;
+  }
+  .surface-info {
+    @apply bg-sky-500/10 text-sky-700 dark:text-sky-300;
+  }
+  .form-error {
+    @apply rounded-lg bg-rose-500/10 p-2.5 text-sm text-rose-600 dark:text-rose-300;
+  }
+  /* Subtle lift for interactive cards. */
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+}
+
+/* Tabular figures for money/number displays. */
+.num {
+  font-feature-settings: "tnum" 1;
+}
+
+/* Gradient brand mark behind the logo glyph. */
+.brand-mark {
+  background: conic-gradient(from 200deg, #10b981, #059669, #047857, #10b981);
+}
+
+/* Faint grid backdrop (hero / decorative). */
+.grid-bg {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Sparkline stroke caps. */
+.spark path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bar grow-in animation for chart columns. */
+.bar-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: bottom;
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.section-divider {
+  letter-spacing: 0.2em;
+}
+
+/* Cleaner money number fields */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slim, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
